@@ -37,14 +37,14 @@ internal sealed class DeckRenderer(ISlideRenderer renderer)
         });
 
     // Renders only the slides in the rows, and writes two PNGs of the same size whose rows sit level.
-    internal void RenderAligned(DeckPair deckPair, IReadOnlyList<SlideRow> rows, string leftOutput, string rightOutput)
+    internal void RenderAligned(DeckPair deckPair, IReadOnlyList<SlideRow> rows, PreviewPair previewPair)
         => InWorkFolder(work =>
         {
             var left = RenderNumbered(deckPair.LeftDeck, rows.Select(row => row.Left), Directory.CreateDirectory(Path.Combine(work, "left")).FullName);
             var right = RenderNumbered(deckPair.RightDeck, rows.Select(row => row.Right), Directory.CreateDirectory(Path.Combine(work, "right")).FullName);
             var (leftImage, rightImage) = SlideStitcher.StitchAligned(rows.Select(row => (Find(left, row.Left), Find(right, row.Right))).ToList());
-            SaveInto(leftImage, leftOutput, work);
-            SaveInto(rightImage, rightOutput, work);
+            SaveInto(leftImage, previewPair.LeftOutput, work);
+            SaveInto(rightImage, previewPair.RightOutput, work);
         });
 
     private Dictionary<int, RgbaImage> RenderNumbered(string deckPath, IEnumerable<int?> slideNumbers, string work)
@@ -79,5 +79,7 @@ internal sealed class DeckRenderer(ISlideRenderer renderer)
         File.Move(temporary, outputPath, overwrite: true);
     }
 }
+
+public record PreviewPair(string LeftOutput, string RightOutput);
 
 public record DeckPair(string LeftDeck, string RightDeck);
