@@ -75,7 +75,7 @@ internal sealed class CommitPreviews(DeckInRepo deck, Renderer renderer = Render
             var rightPreview = paths.ForSelective(right, left);
             if (left == PreviewPaths.WorkingCopy || right == PreviewPaths.WorkingCopy || !File.Exists(leftPreview) || !File.Exists(rightPreview))
             {
-                FindRenderer().RenderAligned(leftDeck, rightDeck, alignment.Rows, leftPreview, rightPreview);
+                FindRenderer().RenderAligned(new DeckPair(leftDeck, rightDeck), alignment.Rows, leftPreview, rightPreview);
             }
 
             return new SelectivePreviews(alignment, (leftPreview, rightPreview));
