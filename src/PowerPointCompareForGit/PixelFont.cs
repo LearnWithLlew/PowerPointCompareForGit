@@ -41,7 +41,7 @@ internal static class PixelFont
             var glyphLeft = left + c * (GlyphWidth + 1) * Scale;
             foreach (var (row, column) in LitPixels(glyph))
             {
-                image.Fill(glyphLeft + column * Scale, top + row * Scale, Scale, Scale, color);
+                image.Fill(new PixelArea(glyphLeft + column * Scale, top + row * Scale, Scale, Scale), color);
             }
         }
     }

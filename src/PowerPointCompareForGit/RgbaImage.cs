@@ -11,7 +11,7 @@ internal sealed class RgbaImage
         Width = width;
         Height = height;
         Pixels = new byte[width * height * 4];
-        Fill(0, 0, width, height, background);
+        Fill(new PixelArea(0, 0, width, height), background);
     }
 
     private RgbaImage(int width, int height, byte[] pixels)
@@ -47,11 +47,11 @@ internal sealed class RgbaImage
     }
 
     // Clipped to the image.
-    internal void Fill(int left, int top, int width, int height, Rgba color)
+    internal void Fill(PixelArea pixelArea, Rgba color)
     {
-        for (var y = Math.Max(0, top); y < Math.Min(Height, top + height); y++)
+        for (var y = Math.Max(0, pixelArea.Top); y < Math.Min(Height, pixelArea.Top + pixelArea.Height); y++)
         {
-            for (var x = Math.Max(0, left); x < Math.Min(Width, left + width); x++)
+            for (var x = Math.Max(0, pixelArea.Left); x < Math.Min(Width, pixelArea.Left + pixelArea.Width); x++)
             {
                 var i = (y * Width + x) * 4;
                 Pixels[i] = color.R;
@@ -71,5 +71,7 @@ internal sealed class RgbaImage
         }
     }
 }
+
+public record PixelArea(int Left, int Top, int Width, int Height);
 
 internal readonly record struct Rgba(byte R, byte G, byte B, byte A = 255);

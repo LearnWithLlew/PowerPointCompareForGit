@@ -75,7 +75,7 @@ internal static class SlideStitcher
 
     private static void DrawBand(RgbaImage target, int slideNumber, int top)
     {
-        target.Fill(0, top, target.Width, BandHeight, BandColor);
+        target.Fill(new PixelArea(0, top, target.Width, BandHeight), BandColor);
         PixelFont.Draw(target, $"Slide {slideNumber}", 10, top + (BandHeight - PixelFont.Height) / 2, LabelColor);
     }
 }
